@@ -1,0 +1,138 @@
+/*
+ * Restaurang Venezia – Elite Design System Styles
+ */
+
+/* 1. Base Reset & Smoothness */
+:root {
+  scroll-behavior: smooth;
+  --venezia-600: #7B4A1C;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 2. Custom Scrollbar - Premium Dark */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fdf5ea;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #edcfb9;
+  border-radius: 5px;
+  border: 2px solid #fdf5ea;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7B4A1C;
+}
+
+/* 3. Typography Refinements */
+.font-serif {
+  font-feature-settings: "lnum", "pnum", "kern";
+}
+
+.text-display-xl, .text-display-lg, .text-display-md {
+  letter-spacing: -0.02em;
+}
+
+/* 4. Navbar Effects */
+.navbar-scrolled {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+}
+
+/* 5. Menu & Card Hover Interactions */
+.menu-item {
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.menu-item:hover {
+  transform: translateY(-8px);
+}
+
+.add-to-cart-btn {
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.add-to-cart-btn:active {
+  transform: scale(0.92);
+}
+
+/* 6. Testimonials Carousel Layout */
+#testimonials-inner {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.testimonial-card {
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 7. Image Loading Placeholder (Shimmer Effect) */
+.img-loading {
+  background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* 8. Utility: Glassmorphism */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* 9. Focus Styles */
+:focus-visible {
+  outline: 2px solid #7B4A1C;
+  outline-offset: 4px;
+}
+
+/* 10. Animation Overrides */
+.animate-expo {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+  .text-display-xl {
+    font-size: 3rem;
+  }
+
+  .section-spacing {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+}
+
+/* 11. Custom Badge Pulse */
+.pop {
+  animation: pop 1s ease-out;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.8); opacity: 0; }
+  70% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* 12. Cart Quantity Buttons */
+.qty-btn {
+  transition: background-color 0.2s;
+}
+
+.qty-btn:hover {
+  background-color: #f3f4f6;
+}

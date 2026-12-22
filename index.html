@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurang Venezia – Italiensk à la carte & takeaway i Ödåkra</title>
+  <meta name="description" content="Restaurang Venezia i Ödåkra – äkta italiensk mat, vedugnsbakad pizza, varma rätter och takeaway. Beställ online eller boka bord. Centralgatan 10, 254 75 Ödåkra." />
+  <meta name="theme-color" content="#7B4A1C" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Restaurang Venezia – Italiensk à la carte & takeaway i Ödåkra" />
+  <meta property="og:description" content="Vedugnsbakad pizza, varma rätter och varm gästfrihet sedan dag ett. Beställ takeaway eller boka bord." />
+  <meta property="og:image" content="images/og-image.jpg" />
+
+  <!-- Google Fonts - Preload for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            venezia: {
+              25: '#fefaf7',
+              50: '#fdf5ea',
+              100: '#f6e6d2',
+              200: '#edcfb9',
+              300: '#e4b79f',
+              400: '#d89c86',
+              500: '#cb806d',
+              600: '#7B4A1C',
+              700: '#5B3716',
+              800: '#3E2510',
+              900: '#261408',
+              950: '#130a04',
+              gold: '#C5A059',
+              goldLight: '#D4B87A',
+              goldDark: '#A08033',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          fontSize: {
+            'display-xl': ['clamp(3.5rem, 8vw, 6rem)', { lineHeight: '1.05', letterSpacing: '-0.02em', fontWeight: '700' }],
+            'display-lg': ['clamp(2.5rem, 5vw, 4rem)', { lineHeight: '1.1', letterSpacing: '-0.01em', fontWeight: '600' }],
+            'display-md': ['clamp(1.75rem, 3vw, 2.5rem)', { lineHeight: '1.2', fontWeight: '600' }],
+            'display-sm': ['clamp(1.5rem, 2.5vw, 2rem)', { lineHeight: '1.25', fontWeight: '600' }],
+            'heading-lg': ['1.5rem', { lineHeight: '1.3', fontWeight: '600' }],
+            'heading-md': ['1.25rem', { lineHeight: '1.35', fontWeight: '600' }],
+            'heading-sm': ['1.125rem', { lineHeight: '1.4', fontWeight: '600' }],
+            'body-lg': ['1.125rem', { lineHeight: '1.7' }],
+            'body': ['1rem', { lineHeight: '1.65' }],
+            'body-sm': ['0.875rem', { lineHeight: '1.6' }],
+            'caption': ['0.75rem', { lineHeight: '1.5', letterSpacing: '0.02em' }],
+          },
+          spacing: {
+            '18': '4.5rem',
+            '22': '5.5rem',
+            '26': '6.5rem',
+          },
+          borderRadius: {
+            'xl': '1rem',
+            '2xl': '1.5rem',
+            '3xl': '2rem',
+          },
+          boxShadow: {
+            'soft': '0 2px 8px rgba(0,0,0,0.04), 0 1px 3px rgba(0,0,0,0.06)',
+            'card': '0 4px 20px rgba(0,0,0,0.05), 0 1px 4px rgba(0,0,0,0.04)',
+            'card-hover': '0 20px 40px rgba(0,0,0,0.08), 0 8px 16px rgba(0,0,0,0.05)',
+            'elevated': '0 25px 50px -12px rgba(0,0,0,0.15), 0 12px 24px -8px rgba(0,0,0,0.1)',
+            'inner-glow': 'inset 0 1px 0 rgba(255,255,255,0.6)',
+          },
+          transitionDuration: {
+            '400': '400ms',
+            '500': '500ms',
+          },
+          transitionTimingFunction: {
+            'spring': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+            'expo': 'cubic-bezier(0.16, 1, 0.3, 1)',
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.7s ease-out forwards',
+            'slide-up': 'slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'slide-down': 'slideDown 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'scale-in': 'scaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'shimmer': 'shimmer 2s ease-in-out infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'rotate-slow': 'rotateSlow 20s linear infinite',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            slideUp: {
+              '0%': { opacity: '0', transform: 'translateY(30px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            slideDown: {
+              '0%': { opacity: '0', transform: 'translateY(-10px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            scaleIn: {
+              '0%': { opacity: '0', transform: 'scale(0.95)' },
+              '100%': { opacity: '1', transform: 'scale(1)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% 0' },
+              '100%': { backgroundPosition: '200% 0' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-20px) rotate(2deg)' },
+            },
+            rotateSlow: {
+              '0%': { transform: 'rotate(0deg)' },
+              '100%': { transform: 'rotate(360deg)' },
+            },
+          },
+        }
+      },
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-venezia-25 text-gray-900 antialiased selection:bg-venezia-600 selection:text-white">
+
+  <!-- =========================
+       NAVIGATION
+       ========================= -->
+  <nav class="fixed w-full z-50 top-0" id="navbar" aria-label="Huvudnavigering">
+    <div class="bg-white/70 backdrop-blur-xl border-b border-venezia-100 transition-all duration-500 ease-expo" id="nav-inner">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-18 md:h-20">
+          <!-- Logo -->
+          <a href="#hero" class="flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-venezia-600 focus-visible:ring-offset-2 rounded-lg -mx-2 px-2" aria-label="Restaurang Venezia - startsida">
+            <div class="w-9 h-9 md:w-10 md:h-10 rounded-full bg-venezia-600 flex items-center justify-center text-white shadow-soft group-hover:scale-105 transition-transform duration-300">
+              <i data-lucide="utensils-crossed" class="w-5 h-5 md:w-5 md:h-5"></i>
+            </div>
+            <span class="font-serif font-bold text-xl md:text-2xl text-gray-900 tracking-tight group-hover:text-venezia-600 transition-colors duration-300 hidden sm:block">Venezia.</span>
+          </a>
+
+          <!-- Desktop Menu -->
+          <div class="hidden md:flex items-center gap-1">
+            <a href="#menu" class="nav-link text-sm font-medium text-gray-600 hover:text-venezia-600 px-4 py-2.5 rounded-xl relative overflow-hidden group" data-nav-link>Meny
+              <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-venezia-600 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-100"></span>
+            </a>
+            <a href="#about" class="nav-link text-sm font-medium text-gray-600 hover:text-venezia-600 px-4 py-2.5 rounded-xl relative overflow-hidden group" data-nav-link>Om oss
+              <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-venezia-600 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-100"></span>
+            </a>
+            <a href="#testimonials" class="nav-link text-sm font-medium text-gray-600 hover:text-venezia-600 px-4 py-2.5 rounded-xl relative overflow-hidden group" data-nav-link>Recensioner
+              <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-venezia-600 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-100"></span>
+            </a>
+            <a href="#contact" class="nav-link text-sm font-medium text-gray-600 hover:text-venezia-600 px-4 py-2.5 rounded-xl relative overflow-hidden group" data-nav-link>Kontakt
+              <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-venezia-600 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-100"></span>
+            </a>
+            <a href="#order" class="bg-venezia-600 text-white px-6 py-2.5 rounded-xl font-semibold text-sm hover:bg-venezia-700 transition-all duration-300 shadow-soft hover:shadow-card transform hover:-translate-y-0.5 flex items-center gap-2 group">
+              Beställ online
+              <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+            </a>
+          </div>
+
+          <!-- Mobile Toggle & Phone -->
+          <div class="md:hidden flex items-center gap-3">
+            <a href="tel:+4642204000" class="bg-venezia-50 text-venezia-700 px-3 py-2 rounded-xl text-sm font-medium hover:bg-venezia-100 transition-colors hidden sm:flex items-center gap-1.5">
+              <i data-lucide="phone" class="w-4 h-4"></i>
+              Ring
+            </a>
+            <button id="mobile-menu-btn" class="text-gray-600 hover:text-venezia-600 p-2 rounded-xl hover:bg-venezia-50 transition-colors" aria-label="Öppna meny" aria-expanded="false" aria-controls="mobile-menu">
+              <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden bg-white border-b border-venezia-100 animate-slide-down" role="navigation" aria-label="Mobilmeny">
+      <div class="max-w-7xl mx-auto px-4 py-6 space-y-3">
+        <a href="#hero" class="mobile-nav-link block text-lg font-medium text-gray-800 hover:text-venezia-600 py-3 px-4 rounded-xl">Hem</a>
+        <a href="#menu" class="mobile-nav-link block text-lg font-medium text-gray-800 hover:text-venezia-600 py-3 px-4 rounded-xl">Meny</a>
+        <a href="#about" class="mobile-nav-link block text-lg font-medium text-gray-800 hover:text-venezia-600 py-3 px-4 rounded-xl">Om oss</a>
+        <a href="#testimonials" class="mobile-nav-link block text-lg font-medium text-gray-800 hover:text-venezia-600 py-3 px-4 rounded-xl">Recensioner</a>
+        <a href="#contact" class="mobile-nav-link block text-lg font-medium text-gray-800 hover:text-venezia-600 py-3 px-4 rounded-xl">Kontakt</a>
+        <a href="#order" class="mobile-nav-link block bg-venezia-600 text-white text-center font-semibold py-4 rounded-xl mt-2 hover:bg-venezia-700 transition-colors">Beställ online</a>
+        <div class="pt-4 border-t border-venezia-100 space-y-3">
+          <div class="flex items-center gap-3 text-sm text-gray-500 px-4">
+            <i data-lucide="map-pin" class="w-4 h-4 text-venezia-600 shrink-0"></i>
+            <span>Centralgatan 10, 254 75 Ödåkra</span>
+          </div>
+          <a href="tel:+4642204000" class="flex items-center gap-3 text-sm font-medium text-venezia-600 hover:text-venezia-700 px-4 transition-colors">
+            <i data-lucide="phone" class="w-4 h-4 shrink-0"></i>
+            <span>042-20 40 00</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scrolled progress bar -->
+    <div class="h-0.5 bg-gradient-to-r from-venezia-600 to-venezia-gold origin-left-0 scale-x-0 transition-transform duration-100 ease-linear" id="scroll-progress" aria-hidden="true"></div>
+  </nav>
+
+  <!-- =========================
+       HERO SECTION
+       ========================= -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-gray-950" aria-labelledby="hero-title">
+    <!-- Background layers -->
+    <div class="absolute inset-0 z-0" aria-hidden="true">
+      <!-- Multi-layer gradient for depth -->
+      <div class="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-900/80 to-transparent"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(123,74,28,0.15)_0%,_transparent_70%)]"></div>
+      <!-- Subtle noise texture overlay -->
+      <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 256 256%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22/%3E%3C/svg%2E')"></div>
+    </div>
+
+    <!-- Floating decorative elements -->
+    <div class="absolute inset-0 z-5 pointer-events-none" aria-hidden="true">
+      <div class="absolute top-20 left-10 w-32 h-32 bg-venezia-600/10 rounded-full blur-3xl animate-pulse-slow"></div>
+      <div class="absolute bottom-20 right-10 w-48 h-48 bg-venezia-gold/10 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+      <div class="absolute top-1/2 left-5 w-24 h-24 bg-venezia-gold/5 rounded-full blur-2xl animate-pulse-slow" style="animation-delay: 1s;"></div>
+      <!-- Floating particles -->
+      <div class="absolute top-1/4 left-1/4 w-2 h-2 bg-venezia-gold/30 rounded-full animate-float" style="animation-delay: 0s;"></div>
+      <div class="absolute top-3/4 right-1/3 w-1.5 h-1.5 bg-venezia-gold/20 rounded-full animate-float" style="animation-delay: 1.5s;"></div>
+      <div class="absolute top-1/3 right-1/4 w-1 h-1 bg-white/20 rounded-full animate-float" style="animation-delay: 3s;"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <!-- Badge -->
+      <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white text-xs font-semibold tracking-wider mb-8 animate-fade-in" style="animation-delay: 0.1s">
+        <i data-lucide="award" class="w-3.5 h-3.5 text-venezia-gold"></i>
+        Äkta italiensk mat i Ödåkra sedan 1987
+      </span>
+
+      <!-- Main headline -->
+      <h1 id="hero-title" class="text-display-xl font-serif font-bold text-white mb-8 leading-[1.05] tracking-tight animate-slide-up" style="animation-delay: 0.2s">
+        Smak av Italien.<br /><span class="italic text-venezia-gold font-medium">Här, nu, hos dig.</span>
+      </h1>
+
+      <!-- Subheadline -->
+      <p class="text-body-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-12 animate-slide-up" style="animation-delay: 0.35s">
+        Vedugnsbakad pizza, varma rätter och varm gästfrihet. Beställ takeaway eller boka bord för en kväll att minnas.
+      </p>
+
+      <!-- CTA Group -->
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center animate-slide-up" style="animation-delay: 0.5s">
+        <a href="#order" class="group w-full sm:w-auto px-10 py-5 bg-venezia-600 text-white text-heading-sm font-semibold rounded-2xl shadow-elevated hover:bg-venezia-700 hover:shadow-[0_30px_60px_-12px_rgba(123,74,28,0.4)] transition-all duration-500 ease-expo flex items-center justify-center gap-3 transform hover:-translate-y-1">
+          Beställ mat
+          <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300"></i>
+        </a>
+        <a href="#contact" class="group w-full sm:w-auto px-10 py-5 bg-white/10 backdrop-blur-sm border border-white/30 text-white text-heading-sm font-semibold rounded-2xl hover:bg-white/20 hover:border-white/50 transition-all duration-500 ease-expo flex items-center justify-center gap-3">
+          Boka bord
+          <i data-lucide="calendar" class="w-5 h-5"></i>
+        </a>
+      </div>
+
+      <!-- Trust indicators -->
+      <div class="mt-16 animate-fade-in" style="animation-delay: 0.7s">
+        <div class="flex flex-wrap items-center justify-center gap-8 md:gap-12 text-sm text-gray-400">
+          <div class="flex items-center gap-2">
+            <i data-lucide="star" class="w-4 h-4 text-venezia-gold"></i>
+            <span>4.7/5 på Google</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i data-lucide="truck" class="w-4 h-4 text-venezia-gold"></i>
+            <span>Gratis hämtning</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i data-lucide="credit-card" class="w-4 h-4 text-venezia-gold"></i>
+            <span>Swish & Kort</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i data-lucide="clock" class="w-4 h-4 text-venezia-gold"></i>
+            <span>Öppet 7 dagar</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-[bounce_2.5s_infinite] text-gray-500" aria-hidden="true">
+        <div class="flex flex-col items-center gap-2">
+          <i data-lucide="chevron-down" class="w-6 h-6"></i>
+          <span class="text-xs uppercase tracking-widest font-medium">Scrolla</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       OPENING HOURS BAR
+       ========================= -->
+  <div class="bg-venezia-900 text-white px-4 py-3.5" aria-label="Öppettider och kontakt">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-5 sm:justify-start text-sm font-medium">
+      <div class="flex items-center gap-2.5 group">
+        <div class="w-8 h-8 rounded-lg bg-venezia-800 flex items-center justify-center group-hover:bg-venezia-700 transition-colors">
+          <i data-lucide="clock" class="w-4 h-4 text-venezia-gold"></i>
+        </div>
+        <span>Öppet idag <span id="today-hours" class="font-semibold text-venezia-gold">laddar…</span></span>
+      </div>
+      <div class="h-5 w-px bg-venezia-800 mx-1 hidden sm:block"></div>
+      <div class="flex items-center gap-2.5 group">
+        <div class="w-8 h-8 rounded-lg bg-venezia-800 flex items-center justify-center group-hover:bg-venezia-700 transition-colors">
+          <i data-lucide="map-pin" class="w-4 h-4 text-venezia-gold"></i>
+        </div>
+        <span>Centralgatan 10, Ödåkra</span>
+      </div>
+      <div class="h-5 w-px bg-venezia-800 mx-1 hidden sm:block"></div>
+      <div class="flex items-center gap-2.5 group">
+        <div class="w-8 h-8 rounded-lg bg-venezia-800 flex items-center justify-center group-hover:bg-venezia-700 transition-colors">
+          <i data-lucide="phone" class="w-4 h-4 text-venezia-gold"></i>
+        </div>
+        <a href="tel:+4642204000" class="hover:text-venezia-gold transition-colors font-medium">042-20 40 00</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================
+       FEATURES / USP
+       ========================= -->
+  <section class="py-18 md:py-22 bg-white" aria-labelledby="features-title">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 id="features-title" class="text-display-md font-serif font-bold text-gray-900 mb-4">Varför välja Venezia?</h2>
+        <p class="text-body-lg text-gray-600 max-w-2xl mx-auto">Allt vi gör bygger på tre pelare: kvalitet, tradition och gästfrihet.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Feature 1 -->
+        <article class="group p-8 rounded-3xl bg-venezia-25 border border-venezia-100 hover:border-venezia-300 hover:shadow-card-hover transition-all duration-500 ease-expo relative overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-br from-venezia-600/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-venezia-600 flex items-center justify-center text-white mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500 ease-spring">
+              <i data-lucide="truck" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-heading-lg font-serif font-bold text-gray-900 mb-3">Snabb takeaway</h3>
+            <p class="text-body text-gray-600 leading-relaxed">Beställ online och hämta din mat varm och fräsch. Betala smidigt med Swish, kort eller kontant vid hämtning.</p>
+          </div>
+          <!-- Shimmer accent -->
+          <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-venezia-600 to-venezia-gold scale-x-0 group-hover:scale-100 origin-left transition-transform duration-500 ease-expo"></div>
+        </article>
+
+        <!-- Feature 2 -->
+        <article class="group p-8 rounded-3xl bg-venezia-25 border border-venezia-100 hover:border-venezia-300 hover:shadow-card-hover transition-all duration-500 ease-expo relative overflow-hidden" style="transition-delay: 0.1s;">
+          <div class="absolute inset-0 bg-gradient-to-br from-venezia-gold/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-venezia-gold flex items-center justify-center text-venezia-900 mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500 ease-spring">
+              <i data-lucide="wine" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-heading-lg font-serif font-bold text-gray-900 mb-3">Uttalade viner</h3>
+            <p class="text-body text-gray-600 leading-relaxed">Noga utvalda italienska viner från små familjeproducenter i Toscana, Piemonte och Venetien. Perfekt till varje rätt.</p>
+          </div>
+          <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-venezia-gold to-venezia-600 scale-x-0 group-hover:scale-100 origin-left transition-transform duration-500 ease-expo"></div>
+        </article>
+
+        <!-- Feature 3 -->
+        <article class="group p-8 rounded-3xl bg-venezia-25 border border-venezia-100 hover:border-venezia-300 hover:shadow-card-hover transition-all duration-500 ease-expo relative overflow-hidden" style="transition-delay: 0.2s;">
+          <div class="absolute inset-0 bg-gradient-to-br from-venezia-700/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-venezia-700 flex items-center justify-center text-white mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500 ease-spring">
+              <i data-lucide="gift" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-heading-lg font-serif font-bold text-gray-900 mb-3">Presentkort</h3>
+            <p class="text-body text-gray-600 leading-relaxed">Ge bort en smakupplevelse. Köp digitala presentkort direkt här – levereras omedelbart via e-post.</p>
+          </div>
+          <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-venezia-700 to-venezia-gold scale-x-0 group-hover:scale-100 origin-left transition-transform duration-500 ease-expo"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       MENU SECTION
+       ========================= -->
+  <section id="menu" class="py-18 md:py-22 bg-venezia-25" aria-labelledby="menu-title">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-venezia-600/10 text-venezia-700 text-caption font-semibold tracking-wider mb-5">Vår meny</span>
+        <h2 id="menu-title" class="text-display-md font-serif font-bold text-gray-900 mb-4">Från vedugnen till ditt bord</h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-venezia-600 to-venezia-gold mx-auto rounded-full mb-6"></div>
+        <p class="text-body-lg text-gray-600 max-w-2xl mx-auto">Alla rätter tillagade från grunden med italienska råvaror. Våra pizzor gräddas i 400°C vedugn för perfekt smak och textur.</p>
+      </div>
+
+      <!-- Category Tabs -->
+      <div class="flex flex-wrap justify-center gap-2.5 mb-12" role="tablist" aria-label="Menykategorier">
+        <button class="tab-btn active px-6 py-3 rounded-2xl bg-venezia-600 text-white font-medium text-sm shadow-soft hover:shadow-card transition-all duration-300" data-category="alla" role="tab" aria-selected="true" aria-controls="menu-panel">Alla</button>
+        <button class="tab-btn px-6 py-3 rounded-2xl bg-white text-gray-700 font-medium text-sm border border-venezia-200 hover:bg-venezia-50 hover:text-venezia-600 hover:border-venezia-300 transition-all duration-300" data-category="klassiker" role="tab" aria-selected="false" aria-controls="menu-panel">Klassiker</button>
+        <button class="tab-btn px-6 py-3 rounded-2xl bg-white text-gray-700 font-medium text-sm border border-venezia-200 hover:bg-venezia-50 hover:text-venezia-600 hover:border-venezia-300 transition-all duration-300" data-category="gourmet" role="tab" aria-selected="false" aria-controls="menu-panel">Gourmet &amp; Pinsa</button>
+        <button class="tab-btn px-6 py-3 rounded-2xl bg-white text-gray-700 font-medium text-sm border border-venezia-200 hover:bg-venezia-50 hover:text-venezia-600 hover:border-venezia-300 transition-all duration-300" data-category="grill" role="tab" aria-selected="false" aria-controls="menu-panel">Kebab &amp; Grill</button>
+        <button class="tab-btn px-6 py-3 rounded-2xl bg-white text-gray-700 font-medium text-sm border border-venezia-200 hover:bg-venezia-50 hover:text-venezia-600 hover:border-venezia-300 transition-all duration-300" data-category="hamburgare" role="tab" aria-selected="false" aria-controls="menu-panel">Burgare</button>
+        <button class="tab-btn px-6 py-3 rounded-2xl bg-white text-gray-700 font-medium text-sm border border-venezia-200 hover:bg-venezia-50 hover:text-venezia-600 hover:border-venezia-300 transition-all duration-300" data-category="ovrigt" role="tab" aria-selected="false" aria-controls="menu-panel">Sallader &amp; Mer</button>
+      </div>
+
+      <!-- Menu Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6" id="menu-grid" role="tabpanel" id="menu-panel" aria-label="Menyobjekt">
+        <!-- Menu items injected by JS -->
+      </div>
+
+      <!-- View all CTA (for mobile) -->
+      <div class="text-center mt-10 lg:hidden">
+        <button id="load-more-btn" class="px-8 py-4 bg-white border border-venezia-200 text-venezia-700 font-semibold rounded-2xl hover:bg-venezia-50 hover:border-venezia-300 transition-all duration-300 flex items-center justify-center gap-2 mx-auto">
+          Visa fler rätter
+          <i data-lucide="chevron-down" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       ABOUT / STORY
+       ========================= -->
+  <section id="about" class="py-18 md:py-22 bg-white" aria-labelledby="about-title">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
+        <!-- Image side -->
+        <div class="relative" aria-hidden="true">
+          <div class="aspect-[4/3] rounded-3xl overflow-hidden bg-venezia-100 relative">
+            <div class="absolute inset-0 bg-gradient-to-br from-venezia-800 via-venezia-700 to-venezia-600"></div>
+            <!-- Experience badge -->
+            <div class="absolute bottom-6 left-6 bg-white/95 backdrop-blur-sm border border-venezia-100 rounded-2xl p-5 shadow-elevated animate-slide-up" style="animation-delay: 0.4s;">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-venezia-600 flex items-center justify-center text-white">
+                  <i data-lucide="flame" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <p class="text-caption font-semibold text-gray-500 uppercase tracking-wider">Vedugn</p>
+                  <p class="text-heading-sm font-serif font-bold text-gray-900">400°C</p>
+                </div>
+              </div>
+            </div>
+            </div>
+
+        <!-- Content side -->
+        <div class="space-y-8">
+          <div class="animate-fade-in">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-venezia-600/10 text-venezia-700 text-caption font-semibold tracking-wider mb-4">Om oss</span>
+            <h2 id="about-title" class="text-display-md font-serif font-bold text-gray-900 mb-5 leading-tight">En plats för riktig matälskare</h2>
+          </div>
+
+          <div class="space-y-5 text-gray-600 animate-slide-up" style="animation-delay: 0.1s;">
+            <p class="text-body-lg leading-relaxed">
+              Restaurang Venezia startades med en dröm om att ta den äkta italienska matkulturen till Ödåkra. Vi tror på enkel mat, lagad med respekt för råvaran och tid – inga genvägar, inga kompromisser.
+            </p>
+            <p class="text-body leading-relaxed">
+              Varje pizza gräddas i vår 400°C heta vedugn, köttet är noggrant tillrett från svenska gårdar, och våra viner är handplockade från små producenter i Toscana, Piemonte och Venetien.
+            </p>
+            <p class="text-body leading-relaxed">
+              Här serveras inget som vi inte själva skulle vilja äta. Det är den enda receptur vi följer.
+            </p>
+          </div>
+
+          <!-- Values -->
+          <div class="grid grid-cols-2 gap-4 pt-2 animate-slide-up" style="animation-delay: 0.2s;">
+            <div class="flex items-start gap-3 p-4 rounded-2xl bg-venezia-25 border border-venezia-100 hover:border-venezia-300 transition-all duration-300 group">
+              <div class="w-10 h-10 rounded-xl bg-venezia-600 flex items-center justify-center text-white shrink-0 group-hover:scale-110 transition-transform duration-300">
+                <i data-lucide="leaf" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-gray-900">Råvaror först</p>
+                <p class="text-sm text-gray-600">Italienska DOP-produkter & svenska gårdar</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-4 rounded-2xl bg-venezia-25 border border-venezia-100 hover:border-venezia-300 transition-all duration-300 group">
+              <div class="w-10 h-10 rounded-xl bg-venezia-gold flex items-center justify-center text-venezia-900 shrink-0 group-hover:scale-110 transition-transform duration-300">
+                <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-gray-900">Gästfrihet</p>
+                <p class="text-sm text-gray-600">Varm välkommen varje gång</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-4 rounded-2xl bg-venezia-25 border border-venezia-100 hover:border-venezia-300 transition-all duration-300 group">
+              <div class="w-10 h-10 rounded-xl bg-venezia-700 flex items-center justify-center text-white shrink-0 group-hover:scale-110 transition-transform duration-300">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-gray-900">Tid & tradition</p>
+                <p class="text-sm text-gray-600">Deg som vilar 48h, sås som kokas länge</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-4 rounded-2xl bg-venezia-25 border border-venezia-100 hover:border-venezia-300 transition-all duration-300 group">
+              <div class="w-10 h-10 rounded-xl bg-venezia-600 flex items-center justify-center text-white shrink-0 group-hover:scale-110 transition-transform duration-300">
+                <i data-lucide="users" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-gray-900">Familjedriven</p>
+                <p class="text-sm text-gray-600">Samma värderingar sedan 1987</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 animate-slide-up" style="animation-delay: 0.3s;">
+            <a href="#contact" class="inline-flex items-center gap-2 text-venezia-600 font-semibold hover:text-venezia-700 transition-colors group">
+              Läs vår hela historia
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       TESTIMONIALS
+       ========================= -->
+  <section id="testimonials" class="py-18 md:py-22 bg-venezia-25" aria-labelledby="testimonials-title">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-venezia-600/10 text-venezia-700 text-caption font-semibold tracking-wider mb-5">Recensioner</span>
+        <h2 id="testimonials-title" class="text-display-md font-serif font-bold text-gray-900 mb-4">Våra gäster tycker</h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-venezia-600 to-venezia-gold mx-auto rounded-full mb-6"></div>
+        <p class="text-body-lg text-gray-600 max-w-2xl mx-auto">Över 1 200 recensioner på Google – medelbetyg 4.7/5</p>
+      </div>
+
+      <!-- Testimonials Carousel -->
+      <div class="relative">
+        <div class="overflow-hidden" id="testimonials-track">
+          <div class="flex gap-6" id="testimonials-inner">
+            <!-- Testimonial 1 -->
+            <article class="flex-shrink-0 w-full md:w-1/2 lg:w-1/3 testimonial-card p-8 rounded-3xl bg-white border border-venezia-100 shadow-soft hover:shadow-card-hover transition-all duration-500 ease-expo">
+              <div class="flex gap-0.5 text-venezia-gold text-lg mb-5" aria-label="5 av 5 stjärnor">★ ★ ★ ★ ★</div>
+              <p class="text-body text-gray-700 italic mb-6 leading-relaxed">"Bästa pizzan i hela Skåne. Vedugnen gör verkligen skillnad – botten blir perfekt krispig och smakrik. Servicen är i världsklass, alltid med ett leende."</p>
+              <div class="flex items-center gap-3 pt-4 border-t border-venezia-100">
+                <div class="w-10 h-10 rounded-full bg-venezia-100 flex items-center justify-center text-venezia-600 font-bold">ES</div>
+                <div>
+                  <p class="font-semibold text-gray-900">Emma S.</p>
+                  <p class="text-sm text-gray-500">Helsingborg • Google</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Testimonial 2 -->
+            <article class="flex-shrink-0 w-full md:w-1/2 lg:w-1/3 testimonial-card p-8 rounded-3xl bg-white border border-venezia-100 shadow-soft hover:shadow-card-hover transition-all duration-500 ease-expo">
+              <div class="flex gap-0.5 text-venezia-gold text-lg mb-5" aria-label="5 av 5 stjärnor">★ ★ ★ ★ ★</div>
+              <p class="text-body text-gray-700 italic mb-6 leading-relaxed">"Fantastisk pizza och trevlig stämning. Pinsa Parma är en upplevelse för sig – parmaskinkan, ruccola och balsamico ger en smakexplosion. Perfekt ställe för en dejt eller familjemiddag."</p>
+              <div class="flex items-center gap-3 pt-4 border-t border-venezia-100">
+                <div class="w-10 h-10 rounded-full bg-venezia-100 flex items-center justify-center text-venezia-600 font-bold">JM</div>
+                <div>
+                  <p class="font-semibold text-gray-900">Johan M.</p>
+                  <p class="text-sm text-gray-500">Ödåkra • Google</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Testimonial 3 -->
+            <article class="flex-shrink-0 w-full md:w-1/2 lg:w-1/3 testimonial-card p-8 rounded-3xl bg-white border border-venezia-100 shadow-soft hover:shadow-card-hover transition-all duration-500 ease-expo">
+              <div class="flex gap-0.5 text-venezia-gold text-lg mb-5" aria-label="5 av 5 stjärnor">★ ★ ★ ★ ★</div>
+              <p class="text-body text-gray-700 italic mb-6 leading-relaxed">"Snabb takeaway, varm mat och riktigt goda viner. Beställt Kebabrulle och Caesarsallad – båda var fräska och smakrika. Kommer definitivt tillbaka, nästa gång provar vi burgarna!"</p>
+              <div class="flex items-center gap-3 pt-4 border-t border-venezia-100">
+                <div class="w-10 h-10 rounded-full bg-venezia-100 flex items-center justify-center text-venezia-600 font-bold">SL</div>
+                <div>
+                  <p class="font-semibold text-gray-900">Sofia L.</p>
+                  <p class="text-sm text-gray-500">Helsingborg • Google</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Testimonial 4 -->
+            <article class="flex-shrink-0 w-full md:w-1/2 lg:w-1/3 testimonial-card p-8 rounded-3xl bg-white border border-venezia-100 shadow-soft hover:shadow-card-hover transition-all duration-500 ease-expo">
+              <div class="flex gap-0.5 text-venezia-gold text-lg mb-5" aria-label="5 av 5 stjärnor">★ ★ ★ ★ ★</div>
+              <p class="text-body text-gray-700 italic mb-6 leading-relaxed">"Italia Special är min favorit – bearnaisesåsen och den starka kryddan ger en kick som ingen annan pizzeria hinna. Personalen minns vad jag brukar beställa. Det är service!"</p>
+              <div class="flex items-center gap-3 pt-4 border-t border-venezia-100">
+                <div class="w-10 h-10 rounded-full bg-venezia-100 flex items-center justify-center text-venezia-600 font-bold">AK</div>
+                <div>
+                  <p class="font-semibold text-gray-900">Anders K.</p>
+                  <p class="text-sm text-gray-500">Ödåkra • Google</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Testimonial 5 -->
+            <article class="flex-shrink-0 w-full md:w-1/2 lg:w-1/3 testimonial-card p-8 rounded-3xl bg-white border border-venezia-100 shadow-soft hover:shadow-card-hover transition-all duration-500 ease-expo">
+              <div class="flex gap-0.5 text-venezia-gold text-lg mb-5" aria-label="5 av 5 stjärnor">★ ★ ★ ★ ★</div>
+              <p class="text-body text-gray-700 italic mb-6 leading-relaxed">"Provade Tryffelburgaren igår – vad en upplevelse! Tryffelmajonnäsen och den karamelliserade löken... jag drömmer fortfarande om den. Dessertmenyn är också underlig, prova tiramisun."</p>
+              <div class="flex items-center gap-3 pt-4 border-t border-venezia-100">
+                <div class="w-10 h-10 rounded-full bg-venezia-100 flex items-center justify-center text-venezia-600 font-bold">MN</div>
+                <div>
+                  <p class="font-semibold text-gray-900">Maria N.</p>
+                  <p class="text-sm text-gray-500">Helsingborg • Google</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Testimonial 6 -->
+            <article class="flex-shrink-0 w-full md:w-1/2 lg:w-1/3 testimonial-card p-8 rounded-3xl bg-white border border-venezia-100 shadow-soft hover:shadow-card-hover transition-all duration-500 ease-expo">
+              <div class="flex gap-0.5 text-venezia-gold text-lg mb-5" aria-label="5 av 5 stjärnor">★ ★ ★ ★ ★</div>
+              <p class="text-body text-gray-700 italic mb-6 leading-relaxed">"Bokade bord till min födelsedag och vi blev så väl omhändertagna. Personalen fixade en liten överraskning med ljus på desserten. Det är de små detaljer som gör att man kommer tillbaka."</p>
+              <div class="flex items-center gap-3 pt-4 border-t border-venezia-100">
+                <div class="w-10 h-10 rounded-full bg-venezia-100 flex items-center justify-center text-venezia-600 font-bold">PL</div>
+                <div>
+                  <p class="font-semibold text-gray-900">Pelle L.</p>
+                  <p class="text-sm text-gray-500">Ödåkra • Google</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Carousel Controls -->
+        <div class="flex items-center justify-center gap-3 mt-10">
+          <button id="testimonial-prev" class="w-12 h-12 rounded-full bg-white border border-venezia-200 text-venezia-600 hover:bg-venezia-50 hover:border-venezia-300 transition-all duration-300 flex items-center justify-center group" aria-label="Föregående recension">
+            <i data-lucide="chevron-left" class="w-5 h-5 group-hover:-translate-x-0.5 transition-transform"></i>
+          </button>
+          <div class="flex gap-2" id="testimonial-dots" role="tablist" aria-label="Välj recension"></div>
+          <button id="testimonial-next" class="w-12 h-12 rounded-full bg-white border border-venezia-200 text-venezia-600 hover:bg-venezia-50 hover:border-venezia-300 transition-all duration-300 flex items-center justify-center group" aria-label="Nästa recension">
+            <i data-lucide="chevron-right" class="w-5 h-5 group-hover:translate-x-0.5 transition-transform"></i>
+          </button>
+        </div>
+
+        <!-- Google reviews link -->
+        <div class="text-center mt-12">
+          <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 bg-white border border-venezia-200 text-venezia-700 font-semibold rounded-2xl hover:bg-venezia-50 hover:border-venezia-300 transition-all duration-300">
+            <i data-lucide="star" class="w-4 h-4 text-venezia-gold"></i>
+            Läs alla recensioner på Google
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       ORDER / CONTACT CTA
+       ========================= -->
+  <section id="order" class="py-18 md:py-22 bg-venezia-900 relative overflow-hidden" aria-labelledby="order-title">
+    <!-- Background pattern -->
+    <div class="absolute inset-0" aria-hidden="true">
+      <div class="absolute top-0 left-0 w-full h-full bg-[url('data:image/svg+xml,%3Csvg width=%2260%22 height=%2260%22 viewBox=%220 0 60 60%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill=%22none%22 fill-rule=%22evenodd%22%3E%3Cg fill=%22%23ffffff%22 fill-opacity=%220.02%22%3E%3Cpath d=%22M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-50"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-venezia-600/10 rounded-full blur-3xl"></div>
+      <!-- Floating orbs -->
+      <div class="absolute top-20 left-10 w-48 h-48 bg-venezia-gold/5 rounded-full blur-3xl animate-float"></div>
+      <div class="absolute bottom-20 right-10 w-64 h-64 bg-venezia-600/5 rounded-full blur-3xl animate-float" style="animation-delay: 2s;"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+        <!-- Info side -->
+        <div class="animate-fade-in">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-venezia-600/20 text-venezia-gold text-caption font-semibold tracking-wider mb-5">Beställ takeaway</span>
+          <h2 id="order-title" class="text-display-md font-serif font-bold text-white mb-6 leading-tight">Din mat, din tid, ditt hem</h2>
+          <p class="text-body-lg text-venezia-200 mb-10 leading-relaxed">
+            Beställ din mat online och hämta den hos oss på Centralgatan 10. Vi paketerar allt varmt och redo att njutas – precis som på restaurangen.
+          </p>
+
+          <div class="space-y-5">
+            <!-- Step 1 -->
+            <div class="flex items-start gap-4 group p-5 rounded-2xl bg-venezia-800/50 border border-venezia-800 hover:border-venezia-700 transition-all duration-300">
+              <div class="w-12 h-12 rounded-xl bg-venezia-600 flex items-center justify-center text-white font-bold text-lg shrink-0 group-hover:scale-110 transition-transform duration-300">1</div>
+              <div>
+                <p class="font-semibold text-white text-heading-sm mb-1">Välj dina rätter</p>
+                <p class="text-body-sm text-venezia-300">Bläddra i menyn ovan och lägg till det du är sugen på. Alla favoriter på ett ställe.</p>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="flex items-start gap-4 group p-5 rounded-2xl bg-venezia-800/50 border border-venezia-800 hover:border-venezia-700 transition-all duration-300">
+              <div class="w-12 h-12 rounded-xl bg-venezia-gold flex items-center justify-center text-venezia-900 font-bold text-lg shrink-0 group-hover:scale-110 transition-transform duration-300">2</div>
+              <div>
+                <p class="font-semibold text-white text-heading-sm mb-1">Betala säkert</p>
+                <p class="text-body-sm text-venezia-300">Swish, kort eller betala när du hämtar. Inga dolda avgifter – du ser priset direkt.</p>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="flex items-start gap-4 group p-5 rounded-2xl bg-venezia-800/50 border border-venezia-800 hover:border-venezia-700 transition-all duration-300">
+              <div class="w-12 h-12 rounded-xl bg-venezia-700 flex items-center justify-center text-white font-bold text-lg shrink-0 group-hover:scale-110 transition-transform duration-300">3</div>
+              <div>
+                <p class="font-semibold text-white text-heading-sm mb-1">Hämta &amp; njut</p>
+                <p class="text-body-sm text-venezia-300">Din mat är varm och redo vid avtalad tid. Smak av Italien – hemma i ditt soffa.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment badges -->
+          <div class="mt-10 flex flex-wrap items-center gap-4">
+            <span class="text-caption text-venezia-400">Accepterar:</span>
+            <div class="flex items-center gap-3">
+              <img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.0/flags/4x3/se.svg" alt="Swish" class="h-6 w-auto rounded" />
+              <span class="text-sm font-semibold text-venezia-100">Swish</span>
+              <span class="text-venezia-500">|</span>
+              <span class="text-sm font-semibold text-venezia-100">Visa</span>
+              <span class="text-sm font-semibold text-venezia-100">Mastercard</span>
+              <span class="text-venezia-500">|</span>
+              <span class="text-sm font-semibold text-venezia-100">Kontant</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cart side -->
+        <div class="bg-white rounded-3xl p-6 md:p-8 shadow-elevated animate-slide-up" style="animation-delay: 0.2s;">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-heading-lg font-serif font-bold text-gray-900">Din beställning</h3>
+            <span id="cart-count" class="text-sm font-semibold text-venezia-600 bg-venezia-50 px-3 py-1.5 rounded-full">0</span>
+          </div>
+
+          <!-- Empty state -->
+          <div id="cart-empty" class="text-center py-12 text-gray-400">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-venezia-50 flex items-center justify-center">
+              <i data-lucide="shopping-basket" class="w-8 h-8 text-venezia-300"></i>
+            </div>
+            <p class="text-body font-medium text-gray-600 mb-1">Din korg är tom</p>
+            <p class="text-body-sm text-venezia-300">Lägg till rätter från menyn ovan</p>
+          </div>
+
+          <!-- Cart summary (hidden when empty) -->
+          <div id="cart-summary" class="hidden">
+            <div id="cart-items" class="space-y-3 mb-6 max-h-[400px] overflow-y-auto pr-2">
+              <!-- Cart items injected by JS -->
+            </div>
+
+            <div class="border-t border-venezia-100 pt-6 space-y-3">
+              <div class="flex justify-between text-gray-700 font-medium">
+                <span>Delsumma</span>
+                <span id="cart-subtotal">0 kr</span>
+              </div>
+              <div class="flex justify-between text-gray-700 font-medium">
+                <span>Hämtning</span>
+                <span class="text-venezia-600 font-semibold">Gratis</span>
+              </div>
+              <div class="flex justify-between text-display-sm font-serif font-bold text-venezia-600 pt-3 border-t border-venezia-100">
+                <span>Totalt</span>
+                <span id="cart-total">0 kr</span>
+              </div>
+            </div>
+
+            <button class="w-full py-4 bg-venezia-600 text-white font-bold text-heading-sm rounded-2xl hover:bg-venezia-700 transition-all duration-300 shadow-soft hover:shadow-card disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-venezia-600 disabled:hover:shadow-none flex items-center justify-center gap-2 group" id="checkout-btn" disabled>
+              Gå till kassa
+              <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+            </button>
+          </div>
+
+          <p class="text-center text-caption text-venezia-400 mt-5">Ej en riktig betalningslösning – demo UI</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       STICKY MOBILE CTA
+       ========================= -->
+  <div class="fixed bottom-0 left-0 right-0 md:hidden z-40 bg-white border-t border-venezia-100 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] animate-slide-up" id="mobile-cta" aria-hidden="true">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 flex-1 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-venezia-600 flex items-center justify-center text-white shrink-0">
+          <i data-lucide="shopping-basket" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <p class="text-caption text-venezia-500">Varukorg</p>
+          <p class="font-semibold text-gray-900" id="mobile-cart-text">0 varor • 0 kr</p>
+        </div>
+      </div>
+      <a href="#order" class="flex-1 max-w-[200px] py-3.5 bg-venezia-600 text-white font-semibold text-sm rounded-xl text-center hover:bg-venezia-700 transition-colors">Beställ</a>
+    </div>
+  </div>
+
+  <!-- =========================
+       CONTACT / FOOTER
+       ========================= -->
+  <footer id="contact" class="bg-gray-950 text-white py-16 md:py-20 border-t border-gray-800 relative overflow-hidden" aria-labelledby="footer-title">
+    <!-- Background accent -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-venezia-600/10 rounded-full blur-3xl" aria-hidden="true"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 mb-14">
+        <!-- Brand column -->
+        <div class="lg:col-span-1 md:col-span-2 space-y-6">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-venezia-600 flex items-center justify-center text-white">
+              <i data-lucide="utensils-crossed" class="w-5 h-5"></i>
+            </div>
+            <span class="font-serif font-bold text-2xl md:text-3xl text-white tracking-tight">Venezia.</span>
+          </div>
+          <p class="text-gray-400 text-body leading-relaxed max-w-xs">
+            Äkta italiensk mat i Ödåkra. Vedugnsbakad pizza, varma rätter och varm gästfrihet sedan 1987. Vi serverar inget som vi inte själva skulle vilja äta.
+          </p>
+          <div class="flex gap-3 pt-2">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-xl bg-gray-800 flex items-center justify-center hover:bg-venezia-600 hover:text-white transition-all duration-300 group" aria-label="Instagram">
+              <i data-lucide="instagram" class="w-5 h-5 text-venezia-gold group-hover:text-white transition-colors"></i>
+            </a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-xl bg-gray-800 flex items-center justify-center hover:bg-venezia-600 hover:text-white transition-all duration-300 group" aria-label="Facebook">
+              <i data-lucide="facebook" class="w-5 h-5 text-venezia-gold group-hover:text-white transition-colors"></i>
+            </a>
+            <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-xl bg-gray-800 flex items-center justify-center hover:bg-venezia-600 hover:text-white transition-all duration-300 group" aria-label="Google Maps">
+              <i data-lucide="map-pin" class="w-5 h-5 text-venezia-gold group-hover:text-white transition-colors"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Information -->
+        <div>
+          <h4 class="text-white font-semibold mb-5">Information</h4>
+          <nav aria-label="Information">
+            <ul class="space-y-3 text-body-sm text-gray-400">
+              <li><a href="#menu" class="hover:text-white transition-colors flex items-center gap-2 group"><i data-lucide="chevron-right" class="w-4 h-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300"></i>Meny</a></li>
+              <li><a href="#order" class="hover:text-white transition-colors flex items-center gap-2 group"><i data-lucide="chevron-right" class="w-4 h-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300"></i>Takeaway</a></li>
+              <li><a href="#contact" class="hover:text-white transition-colors flex items-center gap-2 group"><i data-lucide="chevron-right" class="w-4 h-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300"></i>Kontakt</a></li>
+              <li><button onclick="openGiftCard()" class="hover:text-white transition-colors flex items-center gap-2 group"><i data-lucide="chevron-right" class="w-4 h-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300"></i>E-presentkort</button></li>
+              <li><a href="https://jobb.restaurangvenezia.se" target="_blank" class="hover:text-white transition-colors flex items-center gap-2 group"><i data-lucide="chevron-right" class="w-4 h-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300"></i>Jobba hos oss</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="text-white font-semibold mb-5">Kontakt</h4>
+          <ul class="space-y-4 text-body-sm text-gray-400">
+            <li class="flex items-start gap-3">
+              <i data-lucide="map-pin" class="w-5 h-5 mt-0.5 text-venezia-gold shrink-0"></i>
+              <address class="not-italic leading-relaxed">Centralgatan 10<br/>254 75 Ödåkra</address>
+            </li>
+            <li class="flex items-center gap-3">
+              <i data-lucide="phone" class="w-5 h-5 text-venezia-gold shrink-0"></i>
+              <a href="tel:+4642204000" class="hover:text-white transition-colors font-medium">042-20 40 00</a>
+            </li>
+            <li class="flex items-center gap-3">
+              <i data-lucide="mail" class="w-5 h-5 text-venezia-gold shrink-0"></i>
+              <a href="mailto:info@restaurangvenezia.se" class="hover:text-white transition-colors">info@restaurangvenezia.se</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Opening hours -->
+        <div>
+          <h4 class="text-white font-semibold mb-5">Öppettider</h4>
+          <ul class="space-y-3 text-body-sm text-gray-400">
+            <li class="flex justify-between items-center py-2 px-3 rounded-xl bg-gray-900/50 hover:bg-gray-800/50 transition-colors">
+              <span>Måndag – Torsdag</span>
+              <span class="font-medium text-venezia-gold">16:00 – 21:00</span>
+            </li>
+            <li class="flex justify-between items-center py-2 px-3 rounded-xl bg-gray-900/50 hover:bg-gray-800/50 transition-colors">
+              <span>Fredag</span>
+              <span class="font-medium text-venezia-gold">16:00 – 22:00</span>
+            </li>
+            <li class="flex justify-between items-center py-2 px-3 rounded-xl bg-gray-900/50 hover:bg-gray-800/50 transition-colors">
+              <span>Lördag – Söndag</span>
+              <span class="font-medium text-venezia-gold">13:00 – 22:00</span>
+            </li>
+          </ul>
+          <p class="text-caption text-gray-500 mt-4">Kökstänger 30 min före stängning</p>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-caption text-gray-500">
+        <p>© 2026 Restaurang Venezia. Alla rättigheter förbehållna.</p>
+        <p>Designad med kärlek för matälskare i Ödåkra.</p>
+        <div class="flex items-center gap-6">
+          <a href="#" class="hover:text-white transition-colors">Integritetspolicy</a>
+          <a href="#" class="hover:text-white transition-colors">Cookies</a>
+          <a href="#" class="hover:text-white transition-colors">Tillgänglighet</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================
+       BACK TO TOP
+       ========================= -->
+  <button id="back-to-top" class="fixed bottom-6 right-6 md:bottom-24 md:right-8 bg-venezia-600 text-white w-12 h-12 rounded-full shadow-elevated flex items-center justify-center hover:bg-venezia-700 transition-all duration-300 transform translate-y-0 hover:translate-y-[-4px] z-40 opacity-0 pointer-events-none" onclick="scrollToTop()" aria-label="Tillbaka till toppen">
+    <i data-lucide="arrow-up" class="w-6 h-6"></i>
+    <span class="sr-only">Tillbaka till toppen</span>
+  </button>
+
+  <!-- Toast container -->
+  <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
